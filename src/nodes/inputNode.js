@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import BaseNode from "./baseNode";
 import { useUpdateNodeInternals } from "reactflow";
 
@@ -10,19 +10,7 @@ export const InputNode = ({ id, data }) => {
   );
   const [inputType, setInputType] = useState(data.inputType || "Text");
   const [matchVariables, setMatchVariables] = useState([]);
-  const [handleSource, setHandleSource] = useState([
-    // {
-    //   type: "source",
-    //   position: "left",
-    //   id: `${id}-value`,
-    //   style: { top: 10 },
-    // },
-    // {
-    //   type: "source",
-    //   position: "right",
-    //   id: `${id}-value`,
-    // },
-  ]);
+  const [handleSource, setHandleSource] = useState([]);
 
   useEffect(() => {
     const handleList = [];
@@ -31,6 +19,7 @@ export const InputNode = ({ id, data }) => {
         type: "source",
         position: "left",
         id: `customInput-${index}-value`,
+        style: { top: 10 + index * 30 },
       });
     }
     console.log(handleList);
@@ -59,7 +48,6 @@ export const InputNode = ({ id, data }) => {
     setInputType(e.target.value);
   };
 
-  console.log("called");
   return (
     <div className="node-block">
       <BaseNode title="Input" label="ss" handle={handleSource}>

@@ -1,13 +1,14 @@
 import { useEffect } from "react";
 import { useReactFlow } from "reactflow";
+import { submitPipeline } from "./submitPipeline";
 
 export const SubmitButton = () => {
   const { getNodes, getEdges } = useReactFlow();
 
   const handleSubmit = () => {
-    //
-    console.log(getNodes());
-    console.log(getEdges());
+    const nodes = getNodes();
+    const edges = getEdges();
+    submitPipeline(nodes, edges);
   };
 
   useEffect(() => {

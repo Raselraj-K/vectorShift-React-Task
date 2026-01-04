@@ -30,6 +30,11 @@ export const OutputNode = ({ id, data }) => {
       position: "left",
       id: `${id}-value`,
     },
+    {
+      type: "source",
+      position: "right",
+      id: `${id}-value`,
+    },
   ];
   return (
     <div className="node-block">
